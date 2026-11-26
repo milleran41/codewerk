@@ -219,7 +219,7 @@
     "screenshot": "assets/screenshots/linkvault.png",
     "githubUrl": "https://github.com/milleran41/MyLinks",
     "downloadMode": "direct",
-    "downloadUrl": "https://github.com/milleran41/MyLinks/raw/main/LinkVault.zip",
+    "downloadUrl": "https://github.com/milleran41/MyLinks/releases/latest/download/LinkVault.zip",
     "qrImage": "assets/qr/linkvault.png",
     "qrTarget": "https://milleran41.github.io/codewerk/?v=20260709-4#linkvault",
     "order": 5,
@@ -238,12 +238,12 @@
       "notizen"
     ],
     "languages": [],
-    "licenseType": null,
+    "licenseType": "free",
     "price": null,
     "storeUrl": null,
-    "version": null,
-    "updatedAt": null,
+    "version": "1.1.0",
+    "updatedAt": "2026-11-26",
     "downloadAvailable": true,
-    "downloadCheckedAt": "2026-11-04"
+    "downloadCheckedAt": "2026-11-26"
   }
 ]
