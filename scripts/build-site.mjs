@@ -35,7 +35,7 @@ for (const p of projects) {
     assert(p.downloadUrl || p.storeUrl, `Missing download: ${p.id}`);
     assert(!/\/archive\/refs\//.test(p.downloadUrl || ''), `Source archive is not a download: ${p.id}`);
   }
-  for (const field of ['downloadUrl', 'storeUrl', 'portablePreviewUrl', 'videoUrl', 'githubUrl']) {
+  for (const field of ['downloadUrl', 'storeUrl', 'portablePreviewUrl', 'videoUrl', 'githubUrl', 'webUrl']) {
     if (p[field]) assert(new URL(p[field]).protocol === 'https:', `Expected HTTPS: ${p.id}.${field}`);
   }
   for (const asset of [p.screenshot, p.qrImage, ...(p.gallery || []).map(i => i.src || i)].filter(Boolean)) {

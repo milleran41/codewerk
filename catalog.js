@@ -115,6 +115,11 @@ window.CodeWerkCatalog = (() => {
     }
     actions.append(download(p));
     actions.lastChild.className = 'button button-ghost';
+    if (p.webUrl) {
+      const browser = link(t('openInBrowser'), p.webUrl, 'external-link');
+      browser.title = t('browserNote');
+      actions.append(browser);
+    }
     if (p.qrImage) {
       const qr = el('details', 'catalog-qr');
       qr.append(el('summary', null, t('qrLabel')));
@@ -187,10 +192,12 @@ window.CodeWerkCatalog = (() => {
     const primaryDownload = download(p);
     if (p.storeUrl && p.downloadUrl) downloads.append(storeLink(p));
     downloads.append(primaryDownload);
+    if (p.webUrl) downloads.append(link(t('openInBrowser'), p.webUrl, 'external-link'));
     if (p.portablePreviewUrl) downloads.append(fileLink(t('portablePreview'), p.portablePreviewUrl, 'flask-conical', 'button button-ghost'));
     if (p.videoUrl) downloads.append(link(t('youtube'), p.videoUrl, 'youtube'));
     if (p.showRepositoryLink !== false && p.githubUrl) downloads.append(link('GitHub', p.githubUrl, 'github'));
     intro.append(downloads);
+    if (p.webUrl) intro.append(el('p', 'detail-note', t('browserNote')));
     if (p.downloadAvailable === false) intro.append(el('p', 'detail-note', t(p.downloadUnavailableReason || 'downloadUnavailable')));
     if (p.version) intro.append(el('p', 'detail-version', `${t('releaseLabel')}: ${p.version}`));
     if (p.updatedAt) intro.append(el('p', 'detail-version', `${t('updatedDate')}: ${p.updatedAt}`));

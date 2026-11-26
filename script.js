@@ -498,6 +498,7 @@ const localProjectsFallback = [
     githubUrl: "https://github.com/milleran41/MyLinks",
     downloadMode: "direct",
     downloadUrl: "https://github.com/milleran41/MyLinks/releases/latest/download/LinkVault.zip",
+    webUrl: "https://milleran41.github.io/MyLinks/LinkVault.html",
     qrImage: "assets/qr/linkvault.png",
     qrTarget: "https://milleran41.github.io/codewerk/?v=20260709-4#linkvault"
   }
