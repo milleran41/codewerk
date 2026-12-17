@@ -39,7 +39,9 @@
       "wecker",
       "kurzzeitmesser"
     ],
-    "languages": ["English"],
+    "languages": [
+      "English"
+    ],
     "licenseType": null,
     "price": null,
     "version": "Portable 2026-11-20",
@@ -223,7 +225,7 @@
     "webUrl": "https://milleran41.github.io/MyLinks/LinkVault.html",
     "qrImage": "assets/qr/linkvault.png",
     "qrTarget": "https://milleran41.github.io/codewerk/?v=20260709-4#linkvault",
-    "order": 5,
+    "order": 1,
     "categories": [
       "browser"
     ],
@@ -245,6 +247,7 @@
     "version": "1.1.1",
     "updatedAt": "2026-11-26",
     "downloadAvailable": true,
-    "downloadCheckedAt": "2026-11-26"
+    "downloadCheckedAt": "2026-11-26",
+    "movie": "assets/linkvault.mp4"
   }
 ]

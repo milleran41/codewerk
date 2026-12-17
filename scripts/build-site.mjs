@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
-const required = ['index.html', 'styles.css', 'catalog.css', 'catalog.js', 'catalog-copy.js', 'publishing-copy.js', 'script.js', 'privacy-policy.txt', 'data/projects.json', 'data/reviews.json', 'data/ratings.json'];
+const required = ['index.html', 'motion.css', 'entrances.js', 'styles.css', 'catalog.css', 'catalog.js', 'catalog-copy.js', 'publishing-copy.js', 'script.js', 'privacy-policy.txt', 'data/projects.json', 'data/reviews.json', 'data/ratings.json'];
 const vendors = ['fuse.js', 'lucide.min.js'];
 const files = [...required];
 function collect(directory) {
@@ -15,7 +15,7 @@ function collect(directory) {
     assert(!entry.isSymbolicLink(), `Symlink is not allowed: ${name}`);
     if (entry.isDirectory()) collect(name);
     else {
-      assert(/\.(png|jpe?g|gif|webp|ico|txt)$/i.test(name) || (directory === 'assets/vendor' && vendors.includes(entry.name)), `Unapproved asset: ${name}`);
+      assert(/\.(png|jpe?g|gif|webp|ico|txt|mp4)$/i.test(name) || (directory === 'assets/vendor' && vendors.includes(entry.name)), `Unapproved asset: ${name}`);
       files.push(name);
     }
   }
@@ -38,7 +38,7 @@ for (const p of projects) {
   for (const field of ['downloadUrl', 'storeUrl', 'portablePreviewUrl', 'videoUrl', 'githubUrl', 'webUrl']) {
     if (p[field]) assert(new URL(p[field]).protocol === 'https:', `Expected HTTPS: ${p.id}.${field}`);
   }
-  for (const asset of [p.screenshot, p.qrImage, ...(p.gallery || []).map(i => i.src || i)].filter(Boolean)) {
+  for (const asset of [p.screenshot, p.qrImage, p.movie, ...(p.gallery || []).map(i => i.src || i)].filter(Boolean)) {
     assert(files.includes(asset), `Missing local asset: ${asset}`);
   }
 }

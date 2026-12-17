@@ -384,72 +384,127 @@ for (const language of supportedLanguages) {
 
 const localProjectsFallback = [
   {
-    id: "timer",
-    title: "Timer",
-    status: "published",
-    description:
-      "Windows-таймер с активным удержанием поверх окон и игр в оконном или безрамочном режиме. Истинный эксклюзивный полноэкранный режим не поддерживается.",
-    features: [
+    "id": "timer",
+    "title": "Timer",
+    "status": "published",
+    "featured": true,
+    "platform": "Windows 10 и 11",
+    "shortDescription": "Windows-таймер с активным удержанием поверх окон и игр в оконном или безрамочном режиме.",
+    "description": "Компактный Windows-таймер с круговым прогрессом и звуковым сигналом. Новая portable-версия восстанавливает показ поверх обычных и безрамочных игровых окон без автоматического перехвата фокуса. Истинный эксклюзивный полноэкранный режим не поддерживается; совместимость зависит от игры и режима вывода.",
+    "features": [
       "Круговой индикатор прогресса",
       "Звуковые уведомления",
       "Поверх окон и игр в оконном / безрамочном режиме",
       "Настройка времени двойным кликом",
       "Готовый Windows .exe без установки"
     ],
-    screenshot: "assets/screenshots/timer.png",
-    languages: ["English"],
-    version: "Portable 2026-11-20",
-    updatedAt: "2026-11-20",
-    githubUrl: "https://github.com/milleran41/timer",
-    downloadMode: "direct",
-    downloadUrl: "https://github.com/milleran41/timer/raw/main/dist/timer.exe",
-    qrImage: "assets/qr/timer.png",
-    qrTarget: "https://milleran41.github.io/codewerk/?v=20260709-4#timer",
-    videoUrl: "https://www.youtube.com/watch?v=ZANqTWq2ok0",
-    videoDescription: "A short FineTimer overview: floating window, start, pause, and time adjustment."
+    "screenshot": "assets/screenshots/timer.png",
+    "githubUrl": "https://github.com/milleran41/timer",
+    "downloadMode": "direct",
+    "downloadUrl": "https://github.com/milleran41/timer/raw/main/dist/timer.exe",
+    "storeUrl": "https://apps.microsoft.com/detail/9MWTDPLL3C5M",
+    "qrImage": "assets/qr/timer.png",
+    "qrTarget": "https://milleran41.github.io/codewerk/?v=20260709-4#timer",
+    "videoUrl": "https://youtu.be/ZANqTWq2ok0",
+    "videoDescription": "A short FineTimer overview: floating window, start, pause, and time adjustment.",
+    "order": 3,
+    "categories": [
+      "windows"
+    ],
+    "searchAliases": [
+      "таймер",
+      "время",
+      "обратный отсчет",
+      "сигнал",
+      "countdown",
+      "time",
+      "alarm",
+      "zeit",
+      "wecker",
+      "kurzzeitmesser"
+    ],
+    "languages": [
+      "English"
+    ],
+    "licenseType": null,
+    "price": null,
+    "version": "Portable 2026-11-20",
+    "updatedAt": "2026-11-20",
+    "downloadAvailable": true,
+    "downloadCheckedAt": "2026-11-20"
   },
   {
-    id: "mixlab",
-    title: "MixLab",
-    status: "published",
-    description:
-      "Офлайн-инструмент для художников, дизайнеров и мастеров: выбор цвета с изображения и расчёт рецепта смешивания реальных красок по RYB-модели.",
-    features: [
+    "id": "mixlab",
+    "title": "MixLab",
+    "status": "published",
+    "featured": true,
+    "platform": "Windows 10 и 11",
+    "shortDescription": "Офлайн-инструмент для выбора цвета и расчёта рецепта смешивания реальных красок.",
+    "description": "Офлайн-инструмент для художников, дизайнеров и мастеров: выбор цвета с изображения и расчёт рецепта смешивания реальных красок по RYB-модели.",
+    "features": [
       "Выбор цвета с изображения",
       "Пипетка и 10x увеличитель",
       "Рецепты смешивания пигментов",
       "Ручной миксер цветов",
       "12 языков интерфейса"
     ],
-    screenshot: "https://raw.githubusercontent.com/milleran41/MixLab/main/src/assets/screenshot.png",
-    githubUrl: "https://github.com/milleran41/MixLab",
-    downloadMode: "request",
-    downloadUrl: "https://github.com/milleran41/MixLab/raw/main/MixLab.exe",
-    qrImage: "assets/qr/mixlab.png",
-    qrTarget: "https://milleran41.github.io/codewerk/?v=20260709-4#mixlab"
+    "screenshot": "assets/screenshots/mixlab.png",
+    "githubUrl": "https://github.com/milleran41/MixLab",
+    "downloadMode": "request",
+    "downloadUrl": null,
+    "storeUrl": "https://apps.microsoft.com/detail/9N1V9VRZJH6R",
+    "qrImage": "assets/qr/mixlab.png",
+    "qrTarget": "https://milleran41.github.io/codewerk/?v=20260709-4#mixlab",
+    "order": 2,
+    "categories": [
+      "windows"
+    ],
+    "searchAliases": [
+      "краски",
+      "цвет",
+      "смешивание",
+      "художник",
+      "подобрать оттенок",
+      "paint",
+      "color",
+      "colour",
+      "mixing",
+      "pigment",
+      "farben",
+      "mischen",
+      "malen"
+    ],
+    "languages": [],
+    "licenseType": null,
+    "price": null,
+    "version": null,
+    "updatedAt": null,
+    "downloadAvailable": true,
+    "downloadCheckedAt": "2026-11-04"
   },
   {
-    id: "calendar-germany",
-    title: "Kalender Deutschland",
-    status: "published",
-    description:
-      "Chrome-расширение с немецким календарём, праздниками по федеральным землям, интерактивной картой Германии и историческим разделом.",
-    highlightTerms: ["Chrome-расширение"],
-    features: [
+    "id": "calendar-germany",
+    "title": "Kalender Deutschland",
+    "status": "published",
+    "featured": false,
+    "platform": "Chrome",
+    "shortDescription": "Chrome-расширение с календарём Германии, праздниками, картой и историческим разделом.",
+    "description": "Chrome-расширение с немецким календарём, праздниками по федеральным землям, интерактивной картой Германии и историческим разделом.",
+    "features": [
       "Календарь Германии с национальными и региональными праздниками",
       "Выбор федеральной земли",
       "Интерактивная карта Германии",
       "Исторический раздел с 16 периодами",
       "Многоязычные исторические тексты"
     ],
-    screenshot: "https://raw.githubusercontent.com/milleran41/kalender-deutschland/main/assets/screenshots/calendar.png?v=20260712-2",
-    githubUrl: "https://github.com/milleran41/kalender-deutschland",
-    downloadMode: "direct",
-    downloadUrl: "https://github.com/milleran41/kalender-deutschland/archive/refs/heads/main.zip",
-    qrImage: "assets/qr/calendar-germany.png",
-    qrTarget: "https://milleran41.github.io/codewerk/?v=20260709-4#calendar-germany",
-    installTitle: "Как установить Kalender Deutschland в Chrome",
-    installSteps: [
+    "screenshot": "assets/screenshots/calendar-germany.png",
+    "githubUrl": "https://github.com/milleran41/kalender-deutschland",
+    "downloadMode": "direct",
+    "downloadUrl": null,
+    "qrImage": "assets/qr/calendar-germany.png",
+    "qrTarget": "https://milleran41.github.io/codewerk/?v=20260709-4#calendar-germany",
+    "installTitle": "Как установить Kalender Deutschland в Chrome",
+    "installSteps": [
       "Скачайте архив и распакуйте его в удобную папку.",
       "После распаковки откройте папку kalender-deutschland-main. Внутри должен быть файл manifest.json.",
       "Откройте Chrome и перейдите по адресу chrome://extensions/.",
@@ -457,53 +512,129 @@ const localProjectsFallback = [
       "Нажмите Загрузить распакованное расширение.",
       "Выберите папку kalender-deutschland-main, а не сам ZIP-файл.",
       "После установки значок расширения появится в Chrome. Если вы меняете файлы, нажмите Reload на карточке расширения."
-    ]
+    ],
+    "order": 6,
+    "categories": [
+      "extension"
+    ],
+    "searchAliases": [
+      "календарь",
+      "Германия",
+      "праздники",
+      "земли",
+      "calendar",
+      "germany",
+      "holidays",
+      "deutschland",
+      "kalender",
+      "feiertage",
+      "bundesland"
+    ],
+    "languages": [],
+    "licenseType": null,
+    "price": null,
+    "storeUrl": null,
+    "version": null,
+    "updatedAt": null,
+    "downloadAvailable": false,
+    "downloadCheckedAt": "2026-11-04",
+    "downloadUnavailableReason": "downloadPackageMissing"
   },
   {
-    id: "link-manager",
-    title: "Linkora",
-    status: "published",
-    description:
-      "Бесплатный офлайн-менеджер ссылок без рекламы, трекинга и облачного аккаунта. Ссылки сохраняются локально и остаются под вашим контролем.",
-    features: [
+    "id": "link-manager",
+    "title": "Linkora",
+    "status": "published",
+    "featured": false,
+    "platform": "Windows и браузерная версия",
+    "shortDescription": "Офлайн-менеджер ссылок без рекламы, трекинга и облачного аккаунта.",
+    "description": "Бесплатный офлайн-менеджер ссылок без рекламы, трекинга и облачного аккаунта. Ссылки сохраняются локально и остаются под вашим контролем.",
+    "features": [
       "Категории и избранное",
       "Drag and drop между категориями",
       "Скриншоты, описания и hover-превью",
       "Поиск, импорт и экспорт JSON",
       "Веб-версия и портативная Windows-версия"
     ],
-    screenshot: "https://raw.githubusercontent.com/milleran41/linkora/main/assets/linkora-preview.jpg",
-    githubUrl: "https://github.com/milleran41/linkora",
-    downloadMode: "direct",
-    downloadUrl: "https://raw.githubusercontent.com/milleran41/linkora/main/downloads/Linkora.exe",
-    qrImage: "assets/qr/link-manager.png",
-    qrTarget: "https://milleran41.github.io/codewerk/?v=20260709-4#link-manager"
+    "screenshot": "assets/screenshots/link-manager.jpg",
+    "githubUrl": "https://github.com/milleran41/linkora",
+    "downloadMode": "direct",
+    "downloadUrl": "https://raw.githubusercontent.com/milleran41/linkora/main/downloads/Linkora.exe",
+    "qrImage": "assets/qr/link-manager.png",
+    "qrTarget": "https://milleran41.github.io/codewerk/?v=20260709-4#link-manager",
+    "order": 4,
+    "categories": [
+      "windows",
+      "browser"
+    ],
+    "searchAliases": [
+      "Linkora",
+      "ссылки",
+      "закладки",
+      "сохранить сайт",
+      "bookmarks",
+      "links",
+      "save websites",
+      "lesezeichen",
+      "speichern"
+    ],
+    "languages": [],
+    "licenseType": null,
+    "price": null,
+    "storeUrl": null,
+    "version": null,
+    "updatedAt": null,
+    "downloadAvailable": true,
+    "downloadCheckedAt": "2026-11-04"
   },
   {
-    id: "linkvault",
-    title: "LinkVault",
-    status: "published",
-    description:
-      "Простое браузерное приложение для сохранения ссылок, заметок и скриншотов в локальной таблице без установки, сервера и аккаунта.",
-    crossPlatform: true,
-    platform: "Windows, macOS, Linux — современный браузер",
-    features: [
+    "id": "linkvault",
+    "title": "LinkVault",
+    "status": "published",
+    "featured": false,
+    "shortDescription": "Браузерное приложение для локального сохранения ссылок, заметок и скриншотов.",
+    "description": "Простое браузерное приложение для сохранения ссылок, заметок и скриншотов в локальной таблице без установки, сервера и аккаунта.",
+    "crossPlatform": true,
+    "platform": "Windows, macOS, Linux — современный браузер",
+    "features": [
       "Сохранение ссылок, описаний и скриншотов",
       "Страницы и категории",
       "Подсветка дубликатов",
       "Локальное хранение через IndexedDB",
       "JSON-резервные копии"
     ],
-    screenshot: "https://raw.githubusercontent.com/milleran41/MyLinks/main/assets/screenshot.png",
-    githubUrl: "https://github.com/milleran41/MyLinks",
-    downloadMode: "direct",
-    downloadUrl: "https://github.com/milleran41/MyLinks/releases/latest/download/LinkVault.zip",
-    webUrl: "https://milleran41.github.io/MyLinks/LinkVault.html",
-    qrImage: "assets/qr/linkvault.png",
-    qrTarget: "https://milleran41.github.io/codewerk/?v=20260709-4#linkvault"
+    "screenshot": "assets/screenshots/linkvault.png",
+    "githubUrl": "https://github.com/milleran41/MyLinks",
+    "downloadMode": "direct",
+    "downloadUrl": "https://github.com/milleran41/MyLinks/releases/latest/download/LinkVault.zip",
+    "webUrl": "https://milleran41.github.io/MyLinks/LinkVault.html",
+    "qrImage": "assets/qr/linkvault.png",
+    "qrTarget": "https://milleran41.github.io/codewerk/?v=20260709-4#linkvault",
+    "order": 1,
+    "categories": [
+      "browser"
+    ],
+    "searchAliases": [
+      "MyLinks",
+      "ссылки",
+      "закладки",
+      "заметки",
+      "bookmarks",
+      "links",
+      "notes",
+      "lesezeichen",
+      "notizen"
+    ],
+    "languages": [],
+    "licenseType": "free",
+    "price": null,
+    "storeUrl": null,
+    "version": "1.1.1",
+    "updatedAt": "2026-11-26",
+    "downloadAvailable": true,
+    "downloadCheckedAt": "2026-11-26",
+    "movie": "assets/linkvault.mp4"
   }
 ];
-
 const localReviewsFallback = [];
 const localRatingsFallback = [];
 

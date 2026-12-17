@@ -82,6 +82,100 @@ window.CodeWerkCatalog = (() => {
     return wrapper;
   };
 
+  const say=(ru,en,de)=>({ru,en,de}[currentLanguage]||en);
+  const player=el('dialog','cinema');
+  player.setAttribute('aria-labelledby','cinemaTitle');
+  document.body.append(player);
+  player.onclick=e=>{if(e.target===player)player.close()};
+  player.onclose=()=>{player.replaceChildren();document.documentElement.classList.remove('screening')};
+  function show(p,zoom=false){
+    const box=el('div','cinemaBox'), bar=el('div','cinemaBar');
+    const name=el('strong',null,p.title+(p.id==='linkvault'&&!zoom?' · Windows Desktop':''));
+    name.id='cinemaTitle';
+    const close=action('×',null,()=>player.close(),'cinemaClose');
+    close.setAttribute('aria-label',say('Закрыть','Close','Schließen'));
+    bar.append(name,close);box.append(bar);
+    if(zoom){
+      const img=el('img');img.src=p.screenshot;img.alt=p.title;box.append(img);
+    }else if(p.videoUrl){
+      const id=getYouTubeId(p.videoUrl);
+      if(!/^[a-zA-Z0-9_-]{11}$/.test(id))return;
+      if(location.protocol!=='file:'){
+        const frame=el('iframe');frame.title=p.title;frame.allow='autoplay; fullscreen; picture-in-picture';
+        frame.referrerPolicy='strict-origin-when-cross-origin';
+        frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';box.append(frame);
+      }else box.append(el('p','offlineTip',say('Встроенный YouTube доступен на сайте. В локальной копии ролик можно открыть на YouTube.','Embedded playback is available on the website. Open YouTube from this local copy.','Der eingebettete Player ist auf der Website verfügbar. Lokal bitte YouTube öffnen.')));
+      box.append(link(say('Открыть на YouTube','Open on YouTube','Auf YouTube öffnen'),p.videoUrl,'external-link'));
+    }else{
+      const v=el('video');v.src=p.movie;v.controls=true;v.playsInline=true;v.autoplay=true;
+      v.onerror=()=>v.after(el('p','offlineTip',say('Не удалось открыть MP4.','Could not play MP4.','MP4 konnte nicht geöffnet werden.')));
+      box.append(v)
+    }
+    player.replaceChildren(box);paintIcons();player.showModal();document.documentElement.classList.add('screening');close.focus();
+  }
+  const watch=p=>action(p.id==='linkvault'?say('Видео · Windows','Video · Windows','Video · Windows'):say('Смотреть видео','Watch video','Video ansehen'),'play',()=>show(p),'button button-ghost watch');
+  const rail=el('nav','journey');document.body.append(rail);
+  const mq=matchMedia('(min-width: 1000px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)');
+  const clamp=x=>Math.min(1,Math.max(0,x));
+  const ease=x=>1-Math.pow(1-clamp(x),3);
+  const positions=new WeakMap();
+  let pending=false,lastFrame=0;
+  function schedule(){
+    if(!pending){ pending=true; requestAnimationFrame(refresh); }
+  }
+  function refresh(now){
+    const instant=now===undefined;
+    now=now??performance.now();
+    pending=false;
+    const dt=Math.min(40,Math.max(8,now-lastFrame));
+    lastFrame=now;
+    const H=innerHeight, animate=mq.matches;
+    let active=-1, moving=false;
+    const cards=Array.from(grid.querySelectorAll('.catalog-program'),a=>[a,a.getBoundingClientRect()]);
+    cards.forEach(([a,r],i)=>{
+      const stage=a.firstElementChild;
+      if(r.top<H*.5&&r.bottom>H*.5)active=i;
+      const goal=r.top/H;
+      const old=positions.get(stage)??goal;
+      const snap=instant||!animate||Math.abs(old-goal)>0.68||goal>1.3||r.bottom<-.3*H;
+      // Preserve native scroll and compensate only the visible sticky layer.
+      let y=snap?goal:goal+(old-goal)*Math.exp(-dt/88);
+      if(Math.abs(y-goal)<.00025)y=goal;else moving=true;
+      positions.set(stage,y);
+      const end=1-r.height/H;
+      const natural=v=>Math.max(0,v)+Math.min(0,v-end);
+      const entry=clamp(y/1.08);
+      const exit=clamp((end-y)/1.05);
+      const lead=.85*entry*(1-entry)**2;
+      const settle=.52*exit*(1-exit)**2;
+      const offset=animate?H*(natural(y)-natural(goal)-lead+settle):0;
+      const t=animate?clamp((.135-y)/.83):1;
+      const f=1-(1-t)**3*(1+3*t);
+      const u=ease((t-.46)/.54);
+      const buttons=ease((t-.54)/.46);
+      const style=stage.style;
+      style.setProperty('--shift',f);
+      style.setProperty('--reveal',u);
+      style.setProperty('--buttons',buttons);
+      style.setProperty('--lift',offset.toFixed(2)+'px');
+      style.setProperty('--drift',animate?(exit*exit).toFixed(4):'0');
+      stage.lastChild.inert=buttons<.2;
+    });
+    rail.hidden=active<0;
+    [...rail.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===active)));
+    if(moving)schedule();
+  }
+  ['scroll','resize','pageshow'].forEach(e=>addEventListener(e,schedule,{passive:true}));
+  mq.addEventListener('change',schedule);
+  function navigation(){
+    rail.replaceChildren();
+    for(const a of grid.querySelectorAll('.catalog-program')){
+      const title=a.querySelector('h3').textContent;
+      const b=action('',null,()=>window.scrollTo({top:scrollY+a.getBoundingClientRect().top+(mq.matches?innerHeight*.76:0),behavior:mq.matches?'smooth':'instant'}),'journeyDot');
+      b.title=title;b.setAttribute('aria-label',title);rail.append(b)
+    }
+    schedule()
+  }
   const buildCard = (raw, index) => {
     const p = copy(raw);
     const article = el('article', 'catalog-program');
@@ -93,14 +187,9 @@ window.CodeWerkCatalog = (() => {
     title.id = `title-${p.id}`;
     const heading = el('div', 'catalog-program-heading');
     heading.append(title);
-    if (p.videoUrl) {
-      const video = link('', p.videoUrl, 'youtube', 'catalog-video-link');
-      video.title = t('youtube');
-      video.setAttribute('aria-label', `${t('youtube')}: ${p.title}`);
-      heading.append(video);
-    }
-    const shot = action('', null, () => open(p.id), 'catalog-shot');
-    shot.setAttribute('aria-label', `${t('details')}: ${p.title}`);
+    const shot = action('', null, () => show(p,true), 'catalog-shot');
+    shot.setAttribute('aria-label', say("Увеличить","Zoom","Vergrößern")+" · "+p.title);
+    shot.addEventListener('focus',()=>{if(mq.matches&&shot.matches(':focus-visible')&&article.lastChild.lastChild.inert){window.scrollTo({top:scrollY+article.getBoundingClientRect().top+innerHeight*.76,behavior:'instant'});refresh()}});
     shot.append(image(p.screenshot, t('screenshot', { title: p.title })));
     const bottom = el('div', 'catalog-program-bottom');
     const text = el('div');
@@ -132,7 +221,9 @@ window.CodeWerkCatalog = (() => {
       actions.append(qr);
     }
     bottom.append(text, actions);
-    article.append(meta, heading, shot, bottom);
+    if(p.videoUrl||p.movie) actions.prepend(watch(p));
+    if(p.githubUrl && p.showRepositoryLink!==false) actions.append(link('GitHub',p.githubUrl,'github'));
+    const stage=el('div','stage');stage.append(meta,heading,shot,bottom);article.append(stage);
     return article;
   };
 
@@ -163,7 +254,7 @@ window.CodeWerkCatalog = (() => {
     const ids = searchIds();
     let visible = projects.filter(p => (activeFilter === 'all' || categories(p).includes(activeFilter)) && (!ids || ids.includes(p.id)));
     if (ids) visible.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
-    grid.replaceChildren(...visible.map(buildCard));
+    grid.replaceChildren(...visible.map(buildCard));navigation();
     document.querySelector('#catalogCount').textContent = t('results', { count: visible.length });
     document.querySelector('#clearCatalogSearch').hidden = !search.value;
     if (!visible.length) {
@@ -194,7 +285,7 @@ window.CodeWerkCatalog = (() => {
     downloads.append(primaryDownload);
     if (p.webUrl) downloads.append(link(t('openInBrowser'), p.webUrl, 'external-link'));
     if (p.portablePreviewUrl) downloads.append(fileLink(t('portablePreview'), p.portablePreviewUrl, 'flask-conical', 'button button-ghost'));
-    if (p.videoUrl) downloads.append(link(t('youtube'), p.videoUrl, 'youtube'));
+    if (p.videoUrl||p.movie) downloads.append(watch(p));
     if (p.showRepositoryLink !== false && p.githubUrl) downloads.append(link('GitHub', p.githubUrl, 'github'));
     intro.append(downloads);
     if (p.webUrl) intro.append(el('p', 'detail-note', t('browserNote')));
