@@ -82,3 +82,8 @@ body.catalog-site .cinema{padding:0;margin:auto;background:#111b20;color:white;b
  .cw-once{animation-timing-function:cubic-bezier(.24,.52,.33,1)}
 }
 @media screen and (prefers-reduced-motion:no-preference){.catalog-site main{overflow-x:clip}}
+
+.hero-copy{container-type:inline-size}
+.catalog-site #hero-title{font-size:min(10.7cqw,90px);line-height:1.12;letter-spacing:-.04em;white-space:nowrap;max-width:none}
+.brand .notranslate,.footer .notranslate{white-space:nowrap}
+.catalog-site .eyebrow.notranslate{text-transform:none}

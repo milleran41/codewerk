@@ -3,7 +3,7 @@ window.CodeWerkCatalogCopy = {
   ru: {
     ui: {
       updatesEyebrow: 'Обновления', supportEyebrow: 'Поддержка', contactsEyebrow: 'Контакты',
-      catalogEyebrow: 'Программы CodeWerk', catalogTitle: 'Инструменты для ваших идей',
+      catalogEyebrow: 'Программы CodeWerk Studio', catalogTitle: 'Инструменты для ваших идей',
       catalogIntro: 'Выберите задачу. Познакомьтесь с программой. Найдите свой инструмент.',
       searchLabel: 'Поиск программ', searchPlaceholder: 'Название или задача: рецепты, ссылки, цвет…', clearSearch: 'Очистить поиск',
       all: 'Все', windows: 'Для Windows', browser: 'В браузере', extension: 'Расширения',
@@ -16,7 +16,7 @@ window.CodeWerkCatalogCopy = {
       dllHelp: 'При ошибках VCRUNTIME140.dll / MSVCP140.dll установите официальный Microsoft Visual C++ Redistributable X64. Не скачивайте отдельные DLL со сторонних сайтов.',
       runtime: 'Microsoft Visual C++ X64', youtube: 'Смотреть на YouTube',
       quickTitle: 'Коротко о программе', qrLabel: 'QR-код страницы', qrAlt: 'QR-код для перехода к программе',
-      authorTitle: 'За программами — человек', authorLead: 'Andreas Miller · CodeWerk',
+      authorTitle: 'За программами — человек', authorLead: 'Andreas Miller · CodeWerk Studio',
       authorBody: 'Я создаю практичные приложения для повседневных задач: сохранять знания, работать с цветом, управлять ссылками и упрощать рутину.',
       navAbout: 'Об авторе', navSupport: 'Поддержать', navContacts: 'Контакты',
       heroSubtitle: 'Полезные приложения и цифровые инструменты от Andreas Miller',
@@ -36,7 +36,7 @@ window.CodeWerkCatalogCopy = {
   en: {
     ui: {
       updatesEyebrow: 'Updates', supportEyebrow: 'Support', contactsEyebrow: 'Contact',
-      catalogEyebrow: 'CodeWerk software', catalogTitle: 'Tools for your ideas', catalogIntro: 'Choose a task. Explore an app. Find your tool.',
+      catalogEyebrow: 'CodeWerk Studio software', catalogTitle: 'Tools for your ideas', catalogIntro: 'Choose a task. Explore an app. Find your tool.',
       searchLabel: 'Search apps', searchPlaceholder: 'Name or task: recipes, links, color…', clearSearch: 'Clear search', all: 'All', windows: 'Windows', browser: 'Browser apps', extension: 'Extensions',
       results: 'Found: {count}', emptyTitle: 'No matching apps yet', emptyText: 'Try another word or reset the filters.', reset: 'Show all apps',
       details: 'Explore app', download: 'Download', requestDownload: 'Request a link', closeLabel: 'Close', gallery: 'Screenshots', screenshot: '{title} app interface', imageMissing: 'Screenshot unavailable',
@@ -45,7 +45,7 @@ window.CodeWerkCatalogCopy = {
       draftNotice: 'This describes the version in development. Published builds may have a different feature set.',
       dllHelp: 'For VCRUNTIME140.dll / MSVCP140.dll errors, install the official Microsoft Visual C++ Redistributable X64. Do not download individual DLL files from third-party sites.',
       runtime: 'Microsoft Visual C++ X64', youtube: 'Watch on YouTube', quickTitle: 'At a glance', qrLabel: 'Page QR code', qrAlt: 'QR code for this app',
-      authorTitle: 'A person behind the programs', authorLead: 'Andreas Miller · CodeWerk', authorBody: 'I build practical apps for everyday tasks: keeping knowledge, working with color, organizing links and simplifying routine work.',
+      authorTitle: 'A person behind the programs', authorLead: 'Andreas Miller · CodeWerk Studio', authorBody: 'I build practical apps for everyday tasks: keeping knowledge, working with color, organizing links and simplifying routine work.',
       navAbout: 'About', navSupport: 'Support', navContacts: 'Contact', heroSubtitle: 'Useful apps and digital tools by Andreas Miller', footerText: 'Apps and tools for everyday tasks.',
       offlineError: 'Could not load the catalog. Check your connection and reload.', retry: 'Try again', shareProgram: 'Open on computer', updated: 'Version', backCatalog: 'Back to apps', language: 'Language', galleryPrevious: 'Previous screenshot', galleryNext: 'Next screenshot'
     },
@@ -60,7 +60,7 @@ window.CodeWerkCatalogCopy = {
   de: {
     ui: {
       updatesEyebrow: 'Neuigkeiten', supportEyebrow: 'Unterstützung', contactsEyebrow: 'Kontakt',
-      catalogEyebrow: 'CodeWerk-Programme', catalogTitle: 'Werkzeuge für Ihre Ideen', catalogIntro: 'Aufgabe wählen. Anwendung entdecken. Das passende Werkzeug finden.',
+      catalogEyebrow: 'Programme von CodeWerk Studio', catalogTitle: 'Werkzeuge für Ihre Ideen', catalogIntro: 'Aufgabe wählen. Anwendung entdecken. Das passende Werkzeug finden.',
       searchLabel: 'Programme suchen', searchPlaceholder: 'Name oder Aufgabe: Rezepte, Links, Farben…', clearSearch: 'Suche leeren', all: 'Alle', windows: 'Für Windows', browser: 'Im Browser', extension: 'Erweiterungen',
       results: 'Gefunden: {count}', emptyTitle: 'Noch kein passendes Programm', emptyText: 'Versuchen Sie ein anderes Wort oder setzen Sie die Filter zurück.', reset: 'Alle Programme anzeigen',
       details: 'Mehr erfahren', download: 'Herunterladen', requestDownload: 'Link anfordern', closeLabel: 'Schließen', gallery: 'Screenshots', screenshot: 'Oberfläche von {title}', imageMissing: 'Screenshot nicht verfügbar',
@@ -69,7 +69,7 @@ window.CodeWerkCatalogCopy = {
       draftNotice: 'Diese Beschreibung bezieht sich auf die Version in Entwicklung. Veröffentlichte Versionen können einen anderen Funktionsumfang haben.',
       dllHelp: 'Bei Fehlern zu VCRUNTIME140.dll / MSVCP140.dll installieren Sie Microsoft Visual C++ Redistributable X64 von Microsoft. Laden Sie keine einzelnen DLL-Dateien von Drittanbietern herunter.',
       runtime: 'Microsoft Visual C++ X64', youtube: 'Auf YouTube ansehen', quickTitle: 'Auf einen Blick', qrLabel: 'QR-Code der Seite', qrAlt: 'QR-Code für diese Anwendung',
-      authorTitle: 'Ein Mensch hinter den Programmen', authorLead: 'Andreas Miller · CodeWerk', authorBody: 'Ich entwickle praktische Anwendungen für den Alltag: Wissen sammeln, mit Farben arbeiten, Links ordnen und wiederkehrende Aufgaben vereinfachen.',
+      authorTitle: 'Ein Mensch hinter den Programmen', authorLead: 'Andreas Miller · CodeWerk Studio', authorBody: 'Ich entwickle praktische Anwendungen für den Alltag: Wissen sammeln, mit Farben arbeiten, Links ordnen und wiederkehrende Aufgaben vereinfachen.',
       navAbout: 'Über mich', navSupport: 'Unterstützen', navContacts: 'Kontakt', heroSubtitle: 'Nützliche Anwendungen und digitale Werkzeuge von Andreas Miller', footerText: 'Anwendungen und Werkzeuge für den Alltag.',
       offlineError: 'Der Katalog konnte nicht geladen werden. Prüfen Sie die Verbindung und laden Sie die Seite neu.', retry: 'Erneut versuchen', shareProgram: 'Am Computer öffnen', updated: 'Version', backCatalog: 'Zu den Programmen', language: 'Sprache', galleryPrevious: 'Vorheriger Screenshot', galleryNext: 'Nächster Screenshot'
     },
@@ -82,3 +82,4 @@ window.CodeWerkCatalogCopy = {
     }
   }
 };
+
