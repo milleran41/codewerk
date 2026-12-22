@@ -627,7 +627,7 @@ const localProjectsFallback = [
     "languages": [],
     "licenseType": "free",
     "price": null,
-    "storeUrl": null,
+    "storeUrl": "https://apps.microsoft.com/store/detail/9N41RW4QRZTK?cid=DevShareMCLPCS",
     "version": "1.1.1",
     "updatedAt": "2026-11-26",
     "downloadAvailable": true,
