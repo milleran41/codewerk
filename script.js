@@ -604,9 +604,9 @@ const localProjectsFallback = [
       "22 языка интерфейса"
     ],
     "screenshot": "assets/screenshots/linkvault.png",
-    "githubUrl": "https://github.com/milleran41/MyLinks",
+    "githubUrl": "https://github.com/milleran41/LinkVault-Releases",
     "downloadMode": "direct",
-    "downloadUrl": "https://github.com/milleran41/MyLinks/releases/download/portable-0.11.0.0/LinkVault-Portable-11-win-x64.zip",
+    "downloadUrl": "https://github.com/milleran41/LinkVault-Releases/releases/download/portable-0.11.0.0/LinkVault-Portable-11-win-x64.zip",
     "qrImage": "assets/qr/linkvault.png",
     "qrTarget": "https://milleran41.github.io/codewerk/?v=20260709-4#linkvault",
     "order": 1,
