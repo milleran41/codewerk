@@ -588,30 +588,30 @@ const localProjectsFallback = [
   },
   {
     "id": "linkvault",
-    "title": "LinkVault",
+    "title": "LinkVault Portable 11",
     "status": "published",
     "featured": false,
-    "shortDescription": "Браузерное приложение для локального сохранения ссылок, заметок и скриншотов.",
-    "description": "Простое браузерное приложение для сохранения ссылок, заметок и скриншотов в локальной таблице без установки, сервера и аккаунта.",
-    "crossPlatform": true,
-    "platform": "Windows, macOS, Linux — современный браузер",
+    "shortDescription": "Бесплатное портативное хранилище ссылок для Windows 11 x64.",
+    "description": "Сохраняйте ссылки и заметки в локальной коллекции, просматривайте сайты через глазок и создавайте резервные копии JSON.",
+    "crossPlatform": false,
+    "platform": "Windows 11 x64",
     "features": [
-      "Сохранение ссылок, описаний и скриншотов",
-      "Страницы и категории",
+      "Ссылки, описания и категории",
+      "Предпросмотр сайтов и режим Только текст",
       "Подсветка дубликатов",
-      "Локальное хранение через IndexedDB",
-      "JSON-резервные копии"
+      "Автоматическое резервное копирование",
+      "Импорт и экспорт JSON",
+      "22 языка интерфейса"
     ],
     "screenshot": "assets/screenshots/linkvault.png",
     "githubUrl": "https://github.com/milleran41/MyLinks",
     "downloadMode": "direct",
-    "downloadUrl": "https://github.com/milleran41/MyLinks/releases/latest/download/LinkVault.zip",
-    "webUrl": "https://milleran41.github.io/MyLinks/LinkVault.html",
+    "downloadUrl": "https://github.com/milleran41/MyLinks/releases/download/portable-0.11.0.0/LinkVault-Portable-11-win-x64.zip",
     "qrImage": "assets/qr/linkvault.png",
     "qrTarget": "https://milleran41.github.io/codewerk/?v=20260709-4#linkvault",
     "order": 1,
     "categories": [
-      "browser"
+      "windows"
     ],
     "searchAliases": [
       "MyLinks",
@@ -628,10 +628,10 @@ const localProjectsFallback = [
     "licenseType": "free",
     "price": null,
     "storeUrl": "https://apps.microsoft.com/store/detail/9N41RW4QRZTK?cid=DevShareMCLPCS",
-    "version": "1.1.1",
-    "updatedAt": "2026-11-26",
+    "version": "0.11.0.0",
+    "updatedAt": "2026-12-22",
     "downloadAvailable": true,
-    "downloadCheckedAt": "2026-11-26",
+    "downloadCheckedAt": "2026-12-22",
     "movie": "assets/linkvault.mp4"
   }
 ];
@@ -700,16 +700,16 @@ const projectTranslations = {
       ]
     },
     linkvault: {
-      title: "LinkVault",
-      description:
-        "A simple browser app for saving links, notes and screenshots in a local table without installation, server or account.",
-      platform: "Windows, macOS, Linux — modern browser",
+      title: "LinkVault Portable 11",
+      description: "A free portable Windows 11 x64 app for organizing links and notes.",
+      platform: "Windows 11 x64",
       features: [
-        "Save links, descriptions and screenshots",
-        "Pages and categories",
+        "Links, notes and categories",
+        "Live site previews and Text only mode",
         "Duplicate highlighting",
-        "Local storage with IndexedDB",
-        "JSON backups"
+        "Automatic backups",
+        "JSON import and export",
+        "22 interface languages"
       ]
     },
     transport: {
@@ -779,16 +779,16 @@ const projectTranslations = {
       ]
     },
     linkvault: {
-      title: "LinkVault",
-      description:
-        "Eine einfache Browser-App zum Speichern von Links, Notizen und Screenshots in einer lokalen Tabelle ohne Installation, Server oder Konto.",
-      platform: "Windows, macOS, Linux — moderner Browser",
+      title: "LinkVault Portable 11",
+      description: "Kostenlose portable Windows-11-x64-App zur Verwaltung von Links und Notizen.",
+      platform: "Windows 11 x64",
       features: [
-        "Links, Beschreibungen und Screenshots speichern",
-        "Seiten und Kategorien",
+        "Links, Notizen und Kategorien",
+        "Live-Webseitenvorschau und Nur-Text-Modus",
         "Hervorhebung von Duplikaten",
-        "Lokale Speicherung mit IndexedDB",
-        "JSON-Sicherungen"
+        "Automatische Sicherungen",
+        "JSON-Import und -Export",
+        "22 Oberflächensprachen"
       ]
     },
     transport: {
@@ -955,7 +955,7 @@ const buildEmailBody = (project) => {
     projectUrl,
     "",
     isRequestDownload ? t("requestDownloadLine") : t("downloadLine"),
-    project.downloadAvailable === false ? getProjectPageUrl(project.id) : project.storeUrl || (isRequestDownload ? buildDownloadRequestLink(project) : project.downloadUrl || project.githubUrl),
+    project.downloadAvailable === false ? getProjectPageUrl(project.id) : (project.id === "linkvault" ? project.downloadUrl : project.storeUrl) || (isRequestDownload ? buildDownloadRequestLink(project) : project.downloadUrl || project.githubUrl),
     "",
     t("howToDownload"),
     t("howToDownloadStep1"),

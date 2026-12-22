@@ -29,6 +29,7 @@ window.CodeWerkCatalog = (() => {
   const normalize = (text) => String(text || '').toLocaleLowerCase().replaceAll('ё', 'е').normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
   const copy = (project, language = currentLanguage) => ({ ...project, ...(projectTranslations[language]?.[project.id] || {}), ...(window.CodeWerkCatalogCopy[language].projects[project.id] || {}) });
   const platform = (project) => {
+    if (project.id === 'linkvault') return 'Windows 11 x64';
     if (project.id === 'calendar-germany') return 'Chrome';
     if (project.crossPlatform) return 'Windows · macOS · Linux';
     if (project.id === 'link-manager') return `Windows · ${t('browser')}`;
@@ -69,7 +70,7 @@ window.CodeWerkCatalog = (() => {
     }
     if (p.storeUrl && !p.downloadUrl) return storeLink(p);
     if (p.downloadMode === 'request') return link(t('requestDownload'), buildDownloadRequestLink(p), 'download', 'button button-primary');
-    return fileLink(t('download'), p.downloadUrl);
+    return fileLink(p.id === 'linkvault' ? say('Скачать бесплатно', 'Free download', 'Kostenlos herunterladen') : t('download'), p.downloadUrl);
   };
   const image = (src, alt) => {
     const wrapper = el('div', 'catalog-image');
@@ -204,6 +205,7 @@ window.CodeWerkCatalog = (() => {
     }
     actions.append(download(p));
     actions.lastChild.className = 'button button-ghost';
+    if (p.id === 'linkvault') actions.append(link('GitHub', p.githubUrl, 'github'));
     if (p.webUrl) {
       const browser = link(t('openInBrowser'), p.webUrl, 'external-link');
       browser.title = t('browserNote');
@@ -281,8 +283,11 @@ window.CodeWerkCatalog = (() => {
     intro.append(el('p', 'catalog-meta', platform(p)), el('h2', null, p.tagline), el('p', 'detail-lead', p.description));
     const downloads = el('div', 'detail-actions');
     const primaryDownload = download(p);
-    if (p.storeUrl && p.downloadUrl) downloads.append(storeLink(p));
-    downloads.append(primaryDownload);
+    if (p.id === 'linkvault') downloads.append(primaryDownload, storeLink(p));
+    else {
+      if (p.storeUrl && p.downloadUrl) downloads.append(storeLink(p));
+      downloads.append(primaryDownload);
+    }
     if (p.webUrl) downloads.append(link(t('openInBrowser'), p.webUrl, 'external-link'));
     if (p.portablePreviewUrl) downloads.append(fileLink(t('portablePreview'), p.portablePreviewUrl, 'flask-conical', 'button button-ghost'));
     if (p.videoUrl||p.movie) downloads.append(watch(p));
