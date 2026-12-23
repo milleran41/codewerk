@@ -588,15 +588,16 @@ const localProjectsFallback = [
   },
   {
     "id": "linkvault",
-    "title": "LinkVault Portable 11",
+    "title": "LinkVault Portable 1.0.0.0",
     "status": "published",
     "featured": false,
     "shortDescription": "Бесплатное портативное хранилище ссылок для Windows 11 x64.",
-    "description": "Сохраняйте ссылки и заметки в локальной коллекции, просматривайте сайты через глазок и создавайте резервные копии JSON.",
+    "description": "Сохраняйте ссылки и заметки, перемещайте их между категориями, печатайте и экспортируйте библиотеку в PDF, TXT и JSON.",
     "crossPlatform": false,
     "platform": "Windows 11 x64",
     "features": [
-      "Ссылки, описания и категории",
+      "Ссылки, описания и перемещение между категориями",
+      "Печать и экспорт PDF/TXT",
       "Предпросмотр сайтов и режим Только текст",
       "Подсветка дубликатов",
       "Автоматическое резервное копирование",
@@ -606,7 +607,7 @@ const localProjectsFallback = [
     "screenshot": "assets/screenshots/linkvault.png",
     "githubUrl": "https://github.com/milleran41/LinkVault-Releases",
     "downloadMode": "direct",
-    "downloadUrl": "https://github.com/milleran41/LinkVault-Releases/releases/download/portable-0.11.0.0/LinkVault-Portable-11-win-x64.zip",
+    "downloadUrl": "https://github.com/milleran41/LinkVault-Releases/releases/download/portable-1.0.0.0/LinkVault-Portable-1.0.0-win-x64.zip",
     "qrImage": "assets/qr/linkvault.png",
     "qrTarget": "https://milleran41.github.io/codewerk/?v=20260709-4#linkvault",
     "order": 1,
@@ -628,10 +629,10 @@ const localProjectsFallback = [
     "licenseType": "free",
     "price": null,
     "storeUrl": "https://apps.microsoft.com/store/detail/9N41RW4QRZTK?cid=DevShareMCLPCS",
-    "version": "0.11.0.0",
-    "updatedAt": "2026-12-22",
+    "version": "1.0.0.0",
+    "updatedAt": "2026-12-23",
     "downloadAvailable": true,
-    "downloadCheckedAt": "2026-12-22",
+    "downloadCheckedAt": "2026-12-23",
     "movie": "assets/linkvault.mp4"
   }
 ];
@@ -700,11 +701,12 @@ const projectTranslations = {
       ]
     },
     linkvault: {
-      title: "LinkVault Portable 11",
+      title: "LinkVault Portable 1.0.0.0",
       description: "A free portable Windows 11 x64 app for organizing links and notes.",
       platform: "Windows 11 x64",
       features: [
-        "Links, notes and categories",
+        "Links, notes and moving entries between categories",
+        "Print and export PDF/TXT",
         "Live site previews and Text only mode",
         "Duplicate highlighting",
         "Automatic backups",
@@ -779,11 +781,12 @@ const projectTranslations = {
       ]
     },
     linkvault: {
-      title: "LinkVault Portable 11",
+      title: "LinkVault Portable 1.0.0.0",
       description: "Kostenlose portable Windows-11-x64-App zur Verwaltung von Links und Notizen.",
       platform: "Windows 11 x64",
       features: [
-        "Links, Notizen und Kategorien",
+        "Links, Notizen und Verschieben zwischen Kategorien",
+        "Drucken und PDF/TXT-Export",
         "Live-Webseitenvorschau und Nur-Text-Modus",
         "Hervorhebung von Duplikaten",
         "Automatische Sicherungen",
